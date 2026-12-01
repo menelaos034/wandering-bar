@@ -48,13 +48,6 @@ p{margin:0}
 .wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--gutter)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
-/* section permalinks */
-.permalink{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:10px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.55;cursor:pointer;vertical-align:middle;transition:opacity .25s,transform .25s,background .25s;position:relative;z-index:2;padding:0;flex-shrink:0}
-.permalink svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.permalink:hover,.permalink:focus-visible{opacity:1;transform:rotate(-12deg) scale(1.08)}
-.permalink.is-done{opacity:1;background:var(--gold);border-color:var(--gold);color:var(--white)}
-.pl-toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--white);padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;white-space:nowrap}
-.pl-toast.show{opacity:1;transform:translate(-50%,0)}
 .on-dark .eyebrow{color:var(--gold-soft)}
 .lede{font-size:clamp(16px,1.25vw,18.5px);line-height:1.7;color:var(--moss);max-width:60ch}
 .on-dark .lede{color:var(--on-dark)}
@@ -642,7 +635,7 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
   <div class="wrap">
     <div class="intro-grid">
       <span class="eyebrow" style="padding-top:14px;align-self:start">About</span>
-      <h2 class="statement" data-scrub-words>You pick the drinks and the place. We build a full cocktail bar around your event, and look after everything else on the night.</h2>
+      <h2 class="statement" data-scrub-words>You pick the drinks and the place. We build a full cocktail bar around your event and look after everything else on the night.</h2>
     </div>
     <div class="intro-media">
       <div class="intro-img"><img src="assets/table-drinks.jpg" alt="A mojito and two cocktails served on a table at a private event" data-parallax="6"></div>
@@ -1095,29 +1088,19 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('load', () => { goHash(true); setTimeout(() => goHash(true), 500); });
   }
-  /* ---------- section permalinks: a copy-link button on every section ---------- */
+  /* ---------- address bar follows the section being read (shareable URL) ---------- */
   (function () {
-    const map = { about: '.eyebrow', bartender: '.eyebrow', career: '.eyebrow', qualifications: 'h3', services: '.eyebrow', cocktails: '.eyebrow', packages: '.eyebrow', gallery: '.eyebrow', contact: '.eyebrow' };
-    const toast = document.createElement('div'); toast.className = 'pl-toast'; toast.setAttribute('role', 'status'); toast.textContent = 'Link copied'; document.body.appendChild(toast);
-    let tt;
-    const say = (m) => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); };
-    const copy = (text) => (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } finally { ta.remove(); }
-    });
-    Object.keys(map).forEach((id) => {
-      const sec = document.getElementById(id); if (!sec) return;
-      const host = sec.querySelector(map[id]); if (!host) return;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'permalink'; b.setAttribute('aria-label', 'Copy link to this section'); b.title = 'Copy link to this section';
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7"/></svg>';
-      b.addEventListener('click', (e) => {
-        e.preventDefault(); e.stopPropagation();
-        const url = location.origin + location.pathname + '#' + id;
-        copy(url).then(() => { b.classList.add('is-done'); say('Link copied · ' + url.replace(/^https?:\/\//, '')); setTimeout(() => b.classList.remove('is-done'), 1800); });
-        try { history.replaceState(null, '', '#' + id); } catch (_) {}
-      });
-      host.appendChild(b);
-    });
+    const secIds = ['about','bartender','career','qualifications','meet-andrew','services','cocktails','packages','gallery','contact'];
+    let last = null, raf = 0;
+    const update = () => {
+      raf = 0;
+      const probe = window.innerHeight * 0.4;
+      let cur = '';
+      secIds.forEach((id) => { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) cur = id; } });
+      if (cur === last) return; last = cur;
+      try { history.replaceState(null, '', cur ? '#' + cur : location.pathname + location.search); } catch (_) {}
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   })();
 
   function preset(name, val) {
