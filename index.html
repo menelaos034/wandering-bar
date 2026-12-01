@@ -79,7 +79,7 @@ html:not(.motion) .loader{display:none}
 /* ---------- header ---------- */
 .site-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50}
 .hdr-wrap{padding:10px var(--gutter) 0}
-.hdr{max-width:1440px;margin-inline:auto;display:flex;align-items:center;gap:24px;height:78px;padding:0 9px 0 18px;border-radius:999px;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.hdr{position:relative;max-width:1440px;margin-inline:auto;display:flex;align-items:center;gap:24px;height:78px;padding:0 9px 0 18px;border-radius:999px;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
 .site-header.is-solid .hdr{background:rgba(251,249,244,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(13,40,27,.1)}
 .hdr-logo img{height:64px;width:auto}
 .hdr-logo .lg-light{display:none}
@@ -87,7 +87,7 @@ html:not(.motion) .loader{display:none}
 .site-header:not(.is-solid) .hdr-nav>a{color:var(--white)}
 .site-header:not(.is-solid) .btn-quote{background:var(--gold);color:var(--white)}
 .site-header:not(.is-solid) .menu-btn{border-color:rgba(255,255,255,.85)}.site-header:not(.is-solid) .menu-btn span{background:var(--white)}
-.hdr-nav{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);margin-left:16px;font-weight:600;font-size:13.5px}
+.hdr-nav{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);margin-left:0;position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:16px}
 .hdr-nav>a{position:relative;padding:6px 0;white-space:nowrap}
 .hdr-nav>a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 .hdr-nav>a:hover::after,.hdr-nav>a[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
@@ -140,7 +140,7 @@ html:not(.motion) .loader{display:none}
 .hero-shade{position:absolute;inset:0;z-index:8;background:#0D281B;opacity:0;pointer-events:none}
 .hero-stage{position:relative;height:100svh;min-height:640px;max-height:1100px}
 .hero-l1{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(96px + env(safe-area-inset-top,0px)) var(--gutter) 72px;pointer-events:none;z-index:5}
-.hero-title{font-size:clamp(52px,min(12.4vw,calc((100svh - 200px) / 3.1)),214px);line-height:.98;letter-spacing:-.035em;max-width:1440px;margin-inline:auto;width:100%;color:#F7EBCB;text-align:center;text-shadow:0 0 40px rgba(228,207,156,.18)}
+.hero-title{font-size:clamp(44px,min(8.6vw,calc((100svh - 260px) / 3.3)),150px);line-height:.98;letter-spacing:-.035em;max-width:1440px;margin-inline:auto;width:100%;color:#F7EBCB;text-align:center;text-shadow:0 0 40px rgba(228,207,156,.18)}
 .hero-title .ln{display:block;will-change:transform}
 .hero-title .ln-2{color:var(--gold-2)}
 .hero-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:0 var(--gutter) 22px;color:var(--white)}
@@ -178,10 +178,10 @@ html:not(.motion) .loader{display:none}
   .hero-segs a:nth-child(2n){border-right:0}
   .hero-chip,.hero-tags{display:none}
   .hero-l1{padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:84px}
-  .hero-title{font-size:clamp(50px,min(20vw,calc((100svh - 230px) / 3.1)),150px);line-height:.96}
+  .hero-title{font-size:clamp(40px,min(14.5vw,calc((100svh - 260px) / 3.3)),110px);line-height:.96}
 }
 @media (max-width:600px){
-  .hero-l2{padding-top:104px;align-items:flex-start}
+  .hero-l2{padding-top:96px;padding-bottom:64px;align-items:center}
   .hero-l2-copy{gap:14px}
   .hero-l2-copy .lede{font-size:15px;line-height:1.6}
   .hero-l2 .btn{height:50px;padding:0 22px}
@@ -1588,12 +1588,12 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
       const { wide } = c.conditions;
       gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: hero, start: 'top top', end: wide ? '+=150%' : '+=100%', pin: true, scrub: wide ? 0.8 : 0.35, invalidateOnRefresh: true, anticipatePin: 1, fastScrollEnd: true },
+        scrollTrigger: { trigger: hero, start: 'top top', end: wide ? '+=150%' : '+=70%', pin: true, scrub: wide ? 0.8 : 0.35, invalidateOnRefresh: true, anticipatePin: 1, fastScrollEnd: true },
       })
         .to(q('.hero-title .ln-1'), { xPercent: (i) => (i ? 40 : -40), opacity: 0, duration: 0.35 }, 0)
         .to(q('.hero-title .ln-2'), { xPercent: 40, opacity: 0, duration: 0.35 }, 0)
         .to(q('.hero-bar'), { opacity: 0, y: 20, duration: 0.18 }, 0)
-        .to(shade, { opacity: 0.9, duration: 0.5, ease: 'power2.inOut' }, 0.05)
+        .to(shade, { opacity: wide ? 0.9 : 0.74, duration: 0.5, ease: 'power2.inOut' }, 0.05)
         .to(l2Items, { yPercent: 0, opacity: 1, duration: 0.28, stagger: 0.04, ease: 'power3.out' }, 0.5)
         .to(q('.hero-chip'), { scale: 1, opacity: 1, duration: 0.18, stagger: 0.06, ease: 'back.out(2)' }, 0.78)
         .to({}, { duration: 0.18 });
