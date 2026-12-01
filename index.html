@@ -53,7 +53,6 @@ p{margin:0}
 .permalink svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .permalink:hover,.permalink:focus-visible{opacity:1;transform:rotate(-12deg) scale(1.08)}
 .permalink.is-done{opacity:1;background:var(--gold);border-color:var(--gold);color:var(--white)}
-.action-in .permalink{margin:14px 0 0;display:grid;color:var(--white)}
 .pl-toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--white);padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;white-space:nowrap}
 .pl-toast.show{opacity:1;transform:translate(-50%,0)}
 .on-dark .eyebrow{color:var(--gold-soft)}
@@ -319,10 +318,10 @@ html:not(.motion) .hero-chip{display:none}
   .reel{width:100%;border-radius:0;max-height:88svh;box-shadow:none}
   .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,40,27,0) 55%,rgba(13,40,27,.85));pointer-events:none;transition:opacity .5s}
   .action-card.playing .reel::after{opacity:0}
-  .action-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--gutter) 26px;pointer-events:none}
+  .action-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--gutter) 112px;pointer-events:none}
   .action-in h2{font-size:clamp(28px,8vw,40px);max-width:none}
   .action-card.playing .action-in{opacity:0}
-  .play{width:76px;height:76px}
+  .play{inset:auto auto 26px var(--gutter);margin:0;width:70px;height:70px}
   .vid-close{top:12px;right:12px;height:36px;padding:0 14px;font-size:12px}
 }
 
@@ -1098,7 +1097,7 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
   }
   /* ---------- section permalinks: a copy-link button on every section ---------- */
   (function () {
-    const map = { about: '.eyebrow', bartender: '.eyebrow', career: '.eyebrow', qualifications: 'h3', 'meet-andrew': '.action-in', services: '.eyebrow', cocktails: '.eyebrow', packages: '.eyebrow', gallery: '.eyebrow', contact: '.eyebrow' };
+    const map = { about: '.eyebrow', bartender: '.eyebrow', career: '.eyebrow', qualifications: 'h3', services: '.eyebrow', cocktails: '.eyebrow', packages: '.eyebrow', gallery: '.eyebrow', contact: '.eyebrow' };
     const toast = document.createElement('div'); toast.className = 'pl-toast'; toast.setAttribute('role', 'status'); toast.textContent = 'Link copied'; document.body.appendChild(toast);
     let tt;
     const say = (m) => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); };
