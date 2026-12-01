@@ -140,7 +140,7 @@ html:not(.motion) .loader{display:none}
 .hero-shade{position:absolute;inset:0;z-index:8;background:#0D281B;opacity:0;pointer-events:none}
 .hero-stage{position:relative;height:100svh;min-height:640px;max-height:1100px}
 .hero-l1{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(96px + env(safe-area-inset-top,0px)) var(--gutter) 72px;pointer-events:none;z-index:5}
-.hero-title{font-size:clamp(58px,12.4vw,214px);line-height:.98;letter-spacing:-.035em;max-width:1440px;margin-inline:auto;width:100%;color:#F7EBCB;text-align:center;text-shadow:0 0 40px rgba(228,207,156,.18)}
+.hero-title{font-size:clamp(52px,min(12.4vw,calc((100svh - 200px) / 3.1)),214px);line-height:.98;letter-spacing:-.035em;max-width:1440px;margin-inline:auto;width:100%;color:#F7EBCB;text-align:center;text-shadow:0 0 40px rgba(228,207,156,.18)}
 .hero-title .ln{display:block;will-change:transform}
 .hero-title .ln-2{color:var(--gold-2)}
 .hero-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:0 var(--gutter) 22px;color:var(--white)}
@@ -178,7 +178,7 @@ html:not(.motion) .loader{display:none}
   .hero-segs a:nth-child(2n){border-right:0}
   .hero-chip,.hero-tags{display:none}
   .hero-l1{padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:84px}
-  .hero-title{font-size:clamp(54px,20vw,150px);line-height:.96}
+  .hero-title{font-size:clamp(50px,min(20vw,calc((100svh - 230px) / 3.1)),150px);line-height:.96}
 }
 @media (max-width:600px){
   .hero-l2{padding-top:104px;align-items:flex-start}
