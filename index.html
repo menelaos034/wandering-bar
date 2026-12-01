@@ -895,6 +895,7 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
 
 <!-- ================= CONTACT ================= -->
 <section class="section" id="contact" style="padding-top:0">
+  <span id="booking" aria-hidden="true"></span>
   <div class="wrap">
     <div class="quote-box">
       <img class="bgmark" src="assets/mark-light.png" alt="">
@@ -1051,6 +1052,21 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
     if (document.activeElement) document.activeElement.blur();
     scrollToEl(el);
   });
+  /* ---------- shareable deep links: wanderingbarcy.com/#booking jumps straight to the enquiry/booking form ---------- */
+  const hashAlias = { booking: 'contact', book: 'contact', enquire: 'contact', enquiry: 'contact' };
+  const goHash = (instant) => {
+    const raw = decodeURIComponent(location.hash.slice(1) || '');
+    const el = raw && document.getElementById(hashAlias[raw] || raw);
+    if (!el) return;
+    const y = el.id === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY - headH() + 2;
+    if (instant) { if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y); }
+    else scrollToEl(el);
+  };
+  window.addEventListener('hashchange', () => goHash(false));
+  if (location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('load', () => { goHash(true); setTimeout(() => goHash(true), 500); });
+  }
   function preset(name, val) {
     const r = form.querySelector('input[name="' + name + '"][value="' + val + '"]');
     if (r) r.checked = true;
