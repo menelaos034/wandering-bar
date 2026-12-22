@@ -1091,16 +1091,24 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
   /* ---------- address bar follows the section being read (shareable URL) ---------- */
   (function () {
     const secIds = ['about','bartender','career','qualifications','meet-andrew','services','cocktails','packages','gallery','contact'];
-    let last = null, raf = 0;
-    const update = () => {
-      raf = 0;
+    let last = location.hash.slice(1), armed = false, quietUntil = 0, timer = 0;
+    // only follow the scroll once a real person scrolls; page-load jumps / deep links must never rewrite the URL
+    ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, () => { armed = true; }, { passive: true, once: true }));
+    const quiet = (ms) => { quietUntil = Date.now() + ms; schedule(ms + 80); };
+    function update() {
+      timer = 0;
+      if (!armed || Date.now() < quietUntil) return;
       const probe = window.innerHeight * 0.4;
       let cur = '';
       secIds.forEach((id) => { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) cur = id; } });
       if (cur === last) return; last = cur;
       try { history.replaceState(null, '', cur ? '#' + cur : location.pathname + location.search); } catch (_) {}
-    };
-    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    }
+    function schedule(ms) { clearTimeout(timer); timer = setTimeout(update, ms || 180); }
+    window.addEventListener('scroll', () => schedule(180), { passive: true });
+    window.addEventListener('hashchange', () => { last = location.hash.slice(1); quiet(2200); });
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) quiet(2200); }, true);
+    if (location.hash) quiet(2500);
   })();
 
   function preset(name, val) {
@@ -1802,5 +1810,44 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
 })();
 </script>
 
+<script>
+/* ---------- Christmas snowfall: Dec 1 – Jan 5 each year ---------- */
+(function () {
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (!(m === 11 || (m === 0 && day <= 5))) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas');
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
+  document.body.appendChild(c);
+  const x = c.getContext('2d');
+  let W = 0, H = 0, dpr = 1, flakes = [], last = 0, run = true;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, Math.max(24, W / 22)));
+    while (flakes.length < n) flakes.push(mk(true));
+    flakes.length = n;
+  }
+  function mk(any) { const r = 1 + Math.random() * 2.2; return { x: Math.random() * W, y: any ? Math.random() * H : -6, r, v: 18 + r * 11 + Math.random() * 14, ph: Math.random() * 6.28, sw: 8 + Math.random() * 16, o: 0.55 + Math.random() * 0.4 }; }
+  function frame(t) {
+    if (!run) return;
+    const dt = Math.min((t - last) / 1000 || 0.016, 0.05); last = t;
+    x.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.v * dt; f.ph += dt * 0.9;
+      const px = f.x + Math.sin(f.ph) * f.sw;
+      if (f.y > H + 6) { Object.assign(f, mk(false), { x: Math.random() * W }); }
+      x.globalAlpha = f.o; x.beginPath(); x.arc(px, f.y, f.r, 0, 6.283);
+      x.fillStyle = '#fff'; x.fill(); x.lineWidth = 0.7; x.strokeStyle = 'rgba(70,90,110,.35)'; x.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size);
+  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(frame); } });
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
