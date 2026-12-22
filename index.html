@@ -1067,6 +1067,7 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
     const el = id && document.getElementById(id);
     if (!el) return;
     e.preventDefault();
+    try { history.replaceState(null, '', el.id === 'home' ? location.pathname + location.search : '#' + el.id); } catch (_) {}
     if (a.dataset.pkg) preset('pkg', a.dataset.pkg);
     const card = a.closest('[data-type]'); if (card) preset('type', card.dataset.type);
     closeMenu();
@@ -1091,7 +1092,7 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
   /* ---------- address bar follows the section being read (shareable URL) ---------- */
   (function () {
     const secIds = ['about','bartender','career','qualifications','meet-andrew','services','cocktails','packages','gallery','contact'];
-    let last = location.hash.slice(1), armed = false, quietUntil = 0, timer = 0;
+    let armed = false, quietUntil = 0, timer = 0;
     // only follow the scroll once a real person scrolls; page-load jumps / deep links must never rewrite the URL
     ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, () => { armed = true; }, { passive: true, once: true }));
     const quiet = (ms) => { quietUntil = Date.now() + ms; schedule(ms + 80); };
@@ -1101,12 +1102,12 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
       const probe = window.innerHeight * 0.4;
       let cur = '';
       secIds.forEach((id) => { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) cur = id; } });
-      if (cur === last) return; last = cur;
+      if (cur === location.hash.slice(1)) return;
       try { history.replaceState(null, '', cur ? '#' + cur : location.pathname + location.search); } catch (_) {}
     }
     function schedule(ms) { clearTimeout(timer); timer = setTimeout(update, ms || 180); }
     window.addEventListener('scroll', () => schedule(180), { passive: true });
-    window.addEventListener('hashchange', () => { last = location.hash.slice(1); quiet(2200); });
+    window.addEventListener('hashchange', () => quiet(2200));
     document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) quiet(2200); }, true);
     if (location.hash) quiet(2500);
   })();
