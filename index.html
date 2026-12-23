@@ -547,6 +547,11 @@ a.card:hover .arrow svg{transform:rotate(-45deg);stroke:var(--white)}
 .statement .word{transition:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* ---------- Christmas hat on the logo (remove this block to turn it off) ---------- */
+.hdr-logo,.menu-top>a{position:relative;display:block;width:max-content;line-height:0}
+.hdr-logo::after,.menu-top>a::after{content:"";position:absolute;left:50%;top:-13%;width:19%;aspect-ratio:100/72;background:url(assets/santa-hat.svg) center/contain no-repeat;transform:translateX(-46%) rotate(-7deg);pointer-events:none}
+</style>
 
 <div class="loader" aria-hidden="true"><img src="assets/mark-light.png" alt=""></div>
 
